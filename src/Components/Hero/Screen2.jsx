@@ -87,12 +87,7 @@ const Screen2 = () => {
         )
 
 
-        tl.from('.feature-grid', {
-            y: 30, 
-            opacity: 0,
-                duration: 0.4,
-        })
-
+        
         // Features heading
         tl.from(
             '.features-title',
@@ -102,7 +97,12 @@ const Screen2 = () => {
                 duration: 0.4,
             }
         )
-
+        tl.from('.feature-grid', {
+            y: 30,
+            opacity: 0,
+            duration: 0.4,
+        })
+        
         // Feature cards stagger
         tl.from(
             '.feature-card',
@@ -115,6 +115,40 @@ const Screen2 = () => {
                 duration: 0.5,
             }
         )
+
+
+        // Card hover interaction
+        const cards = gsap.utils.toArray('.feature-card')
+
+        cards.forEach((card) => {
+            card.addEventListener('mouseenter', () => {
+                gsap.to(cards, {
+                    filter: 'blur(5px)',
+                    opacity: 0.35,
+                    scale: 0.97,
+                    duration: 0.3,
+                    overwrite: true,
+                })
+
+                gsap.to(card, {
+                    filter: 'blur(0px)',
+                    opacity: 1,
+                    scale: 1.04,
+                    duration: 0.3,
+                    overwrite: true,
+                })
+            })
+
+            card.addEventListener('mouseleave', () => {
+                gsap.to(cards, {
+                    filter: 'blur(0px)',
+                    opacity: 1,
+                    scale: 1,
+                    duration: 0.3,
+                    overwrite: true,
+                })
+            })
+        })
 
     }, { scope: refL })
 
@@ -175,7 +209,9 @@ const Screen2 = () => {
                         {features.map((feature, index) => (
                             <div
                                 key={index}
-                                className="feature-card group min-h-[155px] sm:min-h-[175px] md:min-h-[220px] rounded-xl md:rounded-2xl p-3 sm:p-4 md:p-8 bg-zinc-100 text-black hover:bg-red-50 transition-colors duration-300"
+                                className="feature-card group relative min-h-[155px] sm:min-h-[175px] md:min-h-[220px] rounded-xl md:rounded-2xl p-3 sm:p-4 md:p-8 bg-zinc-100 text-black border-2 transition-colors duration-300 cursor-pointer
+                                hover:border-red-400
+                                "
                             >
 
                                 {/* Icon */}

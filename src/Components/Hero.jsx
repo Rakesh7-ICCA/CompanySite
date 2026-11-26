@@ -137,9 +137,12 @@ const Hero = ({ timeLine }) => {
             </div>
 
             <Screen2 />
-            
 
-            <Screen3 />
+            <div>
+                <Screen3 />
+                <Screen4 />
+
+            </div>
         </>
     )
 }
