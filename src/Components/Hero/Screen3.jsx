@@ -1,20 +1,53 @@
-import React from 'react'
+
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const Screen3 = () => {
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    const words = gsap.utils.toArray('.reveal-word')
+
+    gsap.to(words, {
+      opacity: 1,
+      stagger: 0.05,
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: 'top top',
+      },
+    })
+
+    return () => ScrollTrigger.getAll().forEach(trigger => trigger.kill())
+  }, [])
+
   return (
-    <div className='h-[90vh] manrope mx-5 sticky top-0'>
-      <p className=' w-1/2 font-semibold bg-black inline-block text-6xl text-white  rounded-b-2xl px-2'>Our Capabalities</p>
-      <div className='flex items-end'>
+    <section ref={sectionRef} className=" sticky top-0 h-[90vh]">
+      <div className="h-full flex flex-col manrope">
 
-        <p className='text-5xl mt-4 leading-snug  '>With the help of our <span className='line-through decoration-red-500 stroke-[3px] stroke-red-600'>Experience</span> <span className='text-red-600'>Skills</span>,
-          <br />
-          We Build <span className='line-through decoration-red-500 stroke-[3px] stroke-red-600'>Projects</span> <span className='text-red-600'>Products</span></p>
-        <p className='text-md'>End-to-end product development, from system architecture to pixel-perfect interfaces</p>
+        <p className="w-1/2 font-semibold bg-black text-5xl text-white rounded-b-2xl px-3 py-2">
+          Our Capabalities
+        </p>
 
-      </div>
+        <div className="flex-1 flex items-center justify-center px-8">
+          <div className="max-w-6xl text-center text-3xl md:text-5xl leading-snug font-medium">
+
+            <p>
+              {`We turn ideas into meaningful digital experiences. From websites to custom-built software, we create with purpose. We simplify complex processes through thoughtful technology. Every solution is designed to move your business forward.`.split(' ').map((word, i) => (
+                <span key={i} className="reveal-word inline-block opacity-[0.15] mr-2">
+                  {word}
+                </span>
+              ))}
+            </p>
 
      
-    </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
   )
 }
 

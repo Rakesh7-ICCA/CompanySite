@@ -1,5 +1,5 @@
 import gsap from 'gsap';
-import React, { useLayoutEffect } from 'react'
+import { useLayoutEffect } from 'react'
 
 const HeroLoad = ({timeLine}) => {
 

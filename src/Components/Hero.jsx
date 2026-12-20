@@ -1,150 +1,187 @@
-import React, { useEffect, useLayoutEffect, useRef } from 'react'
-import Navbar from './Navbar'
-import Screen2 from './Hero/Screen2'
-import Screen3 from './Hero/Screen3'
-import Screen4 from './Hero/Screen4'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { Link } from 'react-router-dom'
-import { FaHamburger } from 'react-icons/fa'
-import { RiMenuFill } from 'react-icons/ri'
-import { SplitText } from 'gsap/SplitText'
+import { useLenis } from 'lenis/react'
+import SplitWords from './SplitWords'
 
-gsap.registerPlugin(SplitText)
+const Hero = ({ onOpenInquiry }) => {
+  const heroRef = useRef(null)
+  const orbitRef = useRef(null)
+  const lenis = useLenis(({ scroll }) => {
+    if (orbitRef.current) {
+      const y = Math.min(160, Math.max(0, scroll * 0.16))
+      orbitRef.current.style.transform = `translate3d(0, ${y}px, 0)`
+    }
+  })
 
-const Hero = ({ timeLine }) => {
-    const headingRef = useRef(null)
+  useEffect(() => {
+    const root = heroRef.current
+    if (!root) return
 
-    useLayoutEffect(() => {
-        const ctx = gsap.context(() => {
+    const ctx = gsap.context(() => {
+      // Continuous orbital motion
+      gsap.to('.hero-orbit-ring-slow', {
+        rotation: 360,
+        transformOrigin: '340px 280px',
+        duration: 46,
+        repeat: -1,
+        ease: 'none',
+      })
 
-            const split = SplitText.create(headingRef.current, {
-                type: 'chars',
-                // charsClass: 'char',
-                mask: 'chars'
-            })
+      gsap.to('.hero-orbit-ring-rev', {
+        rotation: -360,
+        transformOrigin: '340px 280px',
+        duration: 34,
+        repeat: -1,
+        ease: 'none',
+      })
 
-            const tl = timeLine
+      const tl = gsap.timeline({ delay: 0.52, defaults: { ease: 'power4.out' } })
 
-            tl.from("#navLogo", {
-                x: "-100",
-                opacity: 0,
-                ease: 'power4.out'
-            }, "<95%")
+      tl.fromTo(
+        '.hero-kicker',
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65, clearProps: 'transform,opacity' }
+      )
+        .fromTo(
+          '.hero-word',
+          { yPercent: 115 },
+          { yPercent: 0, duration: 0.9, stagger: 0.055, clearProps: 'transform' },
+          '-=0.35'
+        )
+        .fromTo(
+          '.hero-rule',
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.85, ease: 'power3.inOut', clearProps: 'transform' },
+          '-=0.55'
+        )
+        .fromTo(
+          '.hero-fade',
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.75, stagger: 0.09, clearProps: 'transform,opacity' },
+          '-=0.55'
+        )
+    }, heroRef)
 
-            tl.from("#navLinks a", {
-                x: 100,
-                opacity: 0,
-                stagger: "0.1"
-            }, "<100%")
+    return () => ctx.revert()
+  }, [])
 
-            tl.from(split.chars, {
-                yPercent: 100,
-                stagger: 0.01,
-                ease: 'power4.out',
-            }, "<55%")
+  const scrollToWork = () => {
+    if (lenis) {
+      lenis.scrollTo('#work', { offset: -64, duration: 1.15 })
+    } else {
+      document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
-            tl.from("#hero-cta", {
-                y: 50,
-                opacity: 0,
-                stagger: 0.1
-            })
+  return (
+    <section
+      id="top"
+      ref={heroRef}
+      className="relative min-h-[100svh] w-full overflow-hidden bg-white pt-24 pb-10 sm:pt-40 sm:pb-20 flex flex-col justify-between"
+    >
+      {/* Subtle sculptural orbital artwork on the right (referencing Abstract_Right.svg) */}
+      <div
+        ref={orbitRef}
+        className="pointer-events-none absolute -right-24 sm:-right-20 top-16 sm:top-8 w-[300px] sm:w-[580px] lg:w-[680px] opacity-40 sm:opacity-90 select-none will-change-transform"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 600 600" fill="none" className="w-full h-auto">
+          <g className="hero-orbit-ring-slow">
+            <circle cx="340" cy="280" r="235" stroke="url(#heroOrb1)" strokeWidth="1.35" />
+            <circle cx="105" cy="280" r="5.5" fill="#DB1A1A" />
+          </g>
+          <g className="hero-orbit-ring-rev">
+            <circle cx="340" cy="280" r="172" stroke="url(#heroOrb2)" strokeWidth="1.35" />
+            <circle cx="218" cy="158" r="4.5" fill="#DB1A1A" />
+          </g>
+          <circle cx="340" cy="280" r="108" stroke="rgba(17,17,17,0.09)" strokeWidth="1" />
+          <circle cx="232" cy="396" r="4" fill="#111111" fillOpacity="0.28" />
+          <defs>
+            <linearGradient
+              id="heroOrb1"
+              x1="105"
+              y1="120"
+              x2="520"
+              y2="460"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stopColor="#DB1A1A" stopOpacity="0.5" />
+              <stop offset="1" stopColor="#111111" stopOpacity="0.05" />
+            </linearGradient>
+            <linearGradient
+              id="heroOrb2"
+              x1="170"
+              y1="420"
+              x2="490"
+              y2="140"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stopColor="#DB1A1A" stopOpacity="0.65" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
 
-        })
+      {/* Main Headline */}
+      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 sm:px-10 lg:px-14 my-auto pt-4 pb-8 sm:pb-12">
+        <p className="hero-kicker text-xs sm:text-sm font-medium tracking-[0.02em] text-[#6E6E73] mb-4 sm:mb-8">
+          Interface Labs — Independent Digital Studio
+        </p>
 
-        return () => ctx.revert()
-    }, [])
+        <h1 className="font-display max-w-[18ch] text-[clamp(2.25rem,7.3vw,7rem)] font-semibold tracking-[-0.042em] leading-[1.02] sm:leading-[0.98] text-[#111111]">
+          <SplitWords
+            text="We turn complex ideas into digital reality."
+            wordClassName="hero-word"
+            highlight={{ digital: 'text-[#DB1A1A]' }}
+          />
+        </h1>
+      </div>
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.to(topRef.current, {
-                xPercent: -50,
-                duration: 30,
-                ease: "none",
-                repeat: -1,
-            });
+      {/* Asymmetric Lower Editorial Band */}
+      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 sm:px-10 lg:px-14">
+        <div className="hero-rule h-[1px] w-full origin-left bg-[#111111]/12" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 pt-6 sm:pt-10 items-start">
+          <div className="lg:col-span-5 hero-fade">
+            <p className="text-xs sm:text-sm font-medium text-[#6E6E73] max-w-xs leading-relaxed">
+              Strategy, design, engineering, and intelligent systems built for real-world impact.
+            </p>
+          </div>
 
-            gsap.fromTo(
-                bottomRef.current,
-                { xPercent: -50 },
-                {
-                    xPercent: 0,
-                    duration: 15,
-                    ease: "none",
-                    repeat: -1,
-                }
-            );
-        });
+          <div className="lg:col-span-7 space-y-6 sm:space-y-7">
+            <p className="hero-fade text-[15px] sm:text-xl font-normal leading-[1.55] text-[#111111]/85 max-w-2xl">
+              We design, engineer, and build meaningful digital experiences, intelligent systems,
+              and technology-driven solutions for businesses ready to move forward.
+            </p>
 
-        return () => ctx.revert();
-    }, []);
-    const topRef = useRef(null);
-    const bottomRef = useRef(null);
+            <div className="hero-fade flex flex-nowrap items-center gap-2.5 sm:gap-4">
+              <button
+                type="button"
+                onClick={scrollToWork}
+                className="group inline-flex items-center justify-center gap-2 sm:gap-3 rounded-full bg-[#DB1A1A] px-4 py-2.5 sm:px-6 sm:py-3.5 text-[13px] sm:text-sm font-medium text-white hover:bg-[#111111] transition-colors duration-300 cursor-pointer whitespace-nowrap shadow-[0_6px_20px_-6px_rgba(219,26,26,0.45)] hover:shadow-none"
+              >
+                <span>Explore Our Work</span>
+                <span className="transition-transform duration-300 group-hover:translate-y-0.5">
+                  ↓
+                </span>
+              </button>
 
-    const text = "From ideation to product ";
-
-
-    return (
-        <>
-            <div className='manrope font-medium h-dvh w-full bg-radial-[at_25%_130%] from-red-300 px-4 flex flex-col'>
-
-                {/* Navigation Bar */}
-                <div id='navigationBar' className='h-[10vh] overflow-hidden flex items-center  justify-between'>
-                    <div id='navLogo' className='flex text-lg md:text-2xl items-center'>
-                        <div id='imgLogo' className='h-10 md:h-12'>
-                            <img src="/favicon.svg" alt="" className='h-full object-cover' />
-                        </div>
-                        <p className='leading-tight ml-2 font-medium'>Interface <br /> Labs</p>
-                    </div>
-                    <div id='navLinks' className='md:flex hidden text-xl *:mx-4'>
-                        <Link to="/">Home</Link>
-                        <Link to="/">work</Link>
-                        <Link to="/">Vision</Link>
-                        <Link to="/">Team</Link>
-                        <Link to="/">About</Link>
-                    </div>
-
-                    <div id='hamBurger' className='md:hidden'>
-                        <RiMenuFill className='text-4xl' />
-                    </div>
-                </div>
-
-                {/* Screen 1 */}
-                <div className='flex flex-1 shrink-0'>
-                    <div id='Left' className='w-full lg:w-10/12 relative h-full'>
-                        <div className='absolute bottom-10'>
-
-                            <p
-                                ref={headingRef}
-                                id="hero-headLine"
-                                className='text-5xl lg:text-8xl overflow-hidden'
-                            >
-                                We Build Digital <span className='text-red-600'>Interface</span>, That Move Businesses Forward.
-                            </p>
-
-                            <div className='mt-4 flex gap-6'>
-                                <button id='hero-cta' className='bg-red-500 p-2 text-white px-4 rounded-full'>
-                                    Start Product with us ?
-                                </button>
-
-                                <button id='hero-cta' className='bg-white p-2 text-red-500 px-4 rounded-full'>
-                                    Contact us ?
-                                </button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
+              <button
+                type="button"
+                onClick={onOpenInquiry}
+                className="group inline-flex items-center justify-center gap-2 sm:gap-2.5 rounded-full border border-[#111111]/18 bg-white px-4 py-2.5 sm:px-6 sm:py-3.5 text-[13px] sm:text-sm font-medium text-[#111111] hover:border-[#DB1A1A] hover:text-[#DB1A1A] transition-colors duration-300 cursor-pointer whitespace-nowrap"
+              >
+                <span>Start a Conversation</span>
+                <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
+              </button>
             </div>
-
-            <Screen2 />
-
-            <div>
-                <Screen3 />
-                <Screen4 />
-
-            </div>
-        </>
-    )
+          </div>
+        </div>
+      </div>
+    </section>
+  )
 }
 
 export default Hero

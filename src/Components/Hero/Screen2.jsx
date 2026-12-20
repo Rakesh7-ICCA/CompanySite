@@ -2,7 +2,7 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import React, { useRef } from 'react'
+import { useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -174,7 +174,7 @@ const Screen2 = () => {
             {/* Black Revealing Card */}
             <div
                 id="manifestoContent"
-                className="absolute inset-0 w-full h-[130vh] bg-black text-white z-10 px-4 py-10 sm:px-6 md:px-12 md:py-14"
+                className="absolute inset-0 w-full h-[140vh] bg-black text-white z-10 px-4 py-10 sm:px-6 md:px-12 md:py-14"
             >
 
                 <div className="max-w-6xl mx-auto">

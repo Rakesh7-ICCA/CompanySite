@@ -1,27 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
-
-.inter {
-  font-family: "Inter", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
+:root {
+  --il-white: #FFFFFF;
+  --il-offwhite: #FFF6F6;
+  --il-ink: #111111;
+  --il-red: #DB1A1A;
+  --il-muted: #6E6E73;
+  --il-rule: rgba(17, 17, 17, 0.1);
 }
 
-.jakarta{
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
+html {
+  scroll-behavior: auto;
+  background-color: var(--il-white);
+  color: var(--il-ink);
 }
 
-.manrope{
-  font-family: "Manrope", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--il-white);
+  color: var(--il-ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.char {
-    display: inline-block;
+.font-display {
+  font-family: "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+::selection {
+  background-color: #DB1A1A;
+  color: #FFFFFF;
+}
 
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #DB1A1A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
